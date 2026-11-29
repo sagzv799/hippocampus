@@ -1,14 +1,16 @@
 # hippocampus 🧠
 
-A production-grade **Retrieval-Augmented Generation** system built step by step. It runs two retrieval approaches side by side:
+I'm building a production-quality **RAG (Retrieval-Augmented Generation)** system from scratch to understand how it works under the hood, beyond what a framework hides from you. I'm not using LangChain or LlamaIndex: every piece is written by hand so I can see what it does and measure it.
+
+The main thing I want to figure out is when a **knowledge graph** beats plain **vector search**, so the project runs both:
 
 - **Vector retrieval** (Qdrant): finds passages that are *semantically similar* to the question.
 - **Graph retrieval** (Neo4j): follows *explicit relationships* between entities extracted from the corpus.
 
-It then benchmarks vector, graph and hybrid retrieval against each other on a labelled multi-hop QA dataset.
+Then I benchmark vector, graph and hybrid retrieval against each other on a labelled multi-hop QA dataset, instead of going by gut feel.
 
-> The hippocampus is the part of the brain that links new memories to existing ones. Plain
-> vector search retrieves memories by similarity. A knowledge graph adds the links between them.
+> Why the name: the hippocampus is the part of the brain that links new memories to existing
+> ones. Vector search retrieves memories by similarity. A knowledge graph adds the links between them.
 
 ## Quickstart
 
@@ -38,7 +40,7 @@ UIs: Qdrant dashboard at http://localhost:6333/dashboard, Neo4j browser at http:
 | 9 | Benchmark: vector vs graph vs hybrid | |
 | 10 | Production hardening: API, caching, tracing, guardrails | |
 
-Each step has a write-up in [`docs/`](docs/) that explains the concepts, the decisions made and the trade-offs.
+I keep notes for each step in [`docs/`](docs/): what I learned, why I picked what I picked, and the questions I still have.
 
 ## Layout
 
